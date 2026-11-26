@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="he" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Israeli Market Price Calculators</title>
-  <meta name="description" content="Auto Price – free Israeli used-car price calculator that runs entirely in your browser.">
+  <title>מחשבוני שווי שוק בישראל</title>
+  <meta name="description" content="Auto Price – מחשבון חינמי להערכת שווי רכב יד שנייה בישראל, הפועל ישירות בדפדפן שלך.">
   <link rel="canonical" href="https://beericohen.github.io/">
-  <!-- Custom SVG Favicon (Replace href with your own image path, e.g. "assets/images/logo.png", if uploading an image later) -->
-  <link rel="icon" type="image/svg+xml" href="assets/images/logo.png' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 42l10-12 8 7 14-17' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 42l10-12 8 7 14-17' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2334d399'/%3E%3C/svg%3E">
   
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -15,15 +15,15 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Auto Price",
-    "alternateName": ["Auto-Price", "Real Price"],
+    "alternateName": ["Auto-Price", "Real Price", "מחשבוני שווי שוק"],
     "url": "https://beericohen.github.io/"
   }
   </script>
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <!-- Google Fonts: Heebo & Rubik for crisp Hebrew typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,8 +33,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Heebo', 'system-ui', 'sans-serif'],
+            display: ['Rubik', 'Heebo', 'system-ui', 'sans-serif'],
           },
           animation: {
             'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
@@ -168,8 +168,8 @@
 
   <!-- Ambient Background Glow Blobs -->
   <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
-    <div class="absolute -top-32 left-1/4 w-96 h-96 bg-sky-400/20 dark:bg-sky-500/15 rounded-full blur-3xl animate-blob"></div>
-    <div class="absolute top-1/2 right-1/4 w-96 h-96 bg-emerald-400/20 dark:bg-emerald-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
+    <div class="absolute -top-32 right-1/4 w-96 h-96 bg-sky-400/20 dark:bg-sky-500/15 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-emerald-400/20 dark:bg-emerald-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
   </div>
 
   <!-- Top Navigation / Theme Toggle -->
@@ -179,10 +179,10 @@
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
       </span>
-      <span class="text-xs font-medium tracking-wide text-slate-600 dark:text-slate-300">Client-Side Valuation Suite</span>
+      <span class="text-xs font-medium tracking-wide text-slate-600 dark:text-slate-300">חישוב מקומי בדפדפן</span>
     </div>
 
-    <button id="themeToggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm active:scale-95">
+    <button id="themeToggle" type="button" aria-label="החלף ערכת נושא" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm active:scale-95">
       <!-- Sun Icon (shown in dark mode) -->
       <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -200,10 +200,10 @@
     <!-- Hero Header -->
     <div class="text-center max-w-2xl mx-auto mb-12 md:mb-14 opacity-0 animate-fade-up delay-100">
       <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-        Israeli Market <span class="bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-500 bg-clip-text text-transparent">Price Calculators</span>
+        מחשבוני <span class="bg-gradient-to-l from-sky-500 via-teal-400 to-emerald-500 bg-clip-text text-transparent">שווי שוק</span> בישראל
       </h1>
       <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-        Instant, private market valuations powered directly in your browser. Choose a calculator below to get started.
+        הערכות שווי מיידיות ופרטיות המופעלות ישירות בדפדפן שלך. בחר מחשבון למטה כדי להתחיל.
       </p>
     </div>
 
@@ -221,8 +221,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11m-18 0h18m-18 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-6" />
               </svg>
             </div>
-            <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
-              Vehicles
+            <span class="px-3 py-1 text-xs font-semibold tracking-wider rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+              רכבים
             </span>
           </div>
 
@@ -231,15 +231,15 @@
             Auto Price
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
-            Estimate a used car's market value in Israel, entirely in your browser.
+            הערכת שווי שוק לרכב יד שנייה בישראל, באופן מלא ופרטי בדפדפן שלך.
           </p>
         </div>
 
         <!-- Action Button -->
         <div>
           <a href="/Auto-Price/" class="btn inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-slate-900 dark:bg-sky-500 hover:bg-sky-600 dark:hover:bg-sky-400 shadow-md hover:shadow-lg hover:shadow-sky-500/25 transition-all duration-300 active:scale-[0.98] group/btn">
-            <span>Open the calculator</span>
-            <span class="ml-2 inline-block transition-transform duration-300 group-hover/btn:translate-x-1.5" aria-hidden="true">→</span>
+            <span>פתיחת המחשבון</span>
+            <span class="mr-2 inline-block transition-transform duration-300 group-hover/btn:-translate-x-1.5" aria-hidden="true">←</span>
           </a>
         </div>
       </article>
@@ -255,8 +255,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
               </svg>
             </div>
-            <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-              Property
+            <span class="px-3 py-1 text-xs font-semibold tracking-wider rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+              נדל״ן
             </span>
           </div>
 
@@ -265,15 +265,15 @@
             Real Price
           </h2>
           <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
-            Estimate a real estate market value in Israel, entirely in your browser.
+            הערכת שווי שוק לנכסי נדל״ן בישראל, באופן מלא ופרטי בדפדפן שלך.
           </p>
         </div>
 
         <!-- Action Button -->
         <div>
           <a href="/Real-Price/" class="btn inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-slate-900 dark:bg-emerald-500 hover:bg-emerald-600 dark:hover:bg-emerald-400 shadow-md hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 active:scale-[0.98] group/btn">
-            <span>Open the calculator</span>
-            <span class="ml-2 inline-block transition-transform duration-300 group-hover/btn:translate-x-1.5" aria-hidden="true">→</span>
+            <span>פתיחת המחשבון</span>
+            <span class="mr-2 inline-block transition-transform duration-300 group-hover/btn:-translate-x-1.5" aria-hidden="true">←</span>
           </a>
         </div>
       </article>
@@ -283,7 +283,7 @@
 
   <!-- Minimalist Footer -->
   <footer class="w-full max-w-5xl mx-auto px-6 py-6 text-center text-xs text-slate-500 dark:text-slate-400 opacity-0 animate-fade-up delay-300">
-    <p>100% browser-based calculations • No data leaves your device</p>
+    <p>100% חישובים מבוססי-דפדפן • שום מידע לא יוצא מהמכשיר שלך</p>
   </footer>
 
   <!-- Interactive Theme & Subtle Mouse Spotlight Script -->
