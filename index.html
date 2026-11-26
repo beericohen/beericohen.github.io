@@ -1,32 +1,318 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto Price</title>
-<meta name="description" content="Auto Price – free Israeli used-car price calculator that runs entirely in your browser.">
-<link rel="canonical" href="https://beericohen.github.io/">
-<link rel="icon" type="image/png" sizes="192x192" href="Auto-Price/assets/images/icon.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Auto Price",
-  "alternateName": ["Auto-Price"],
-  "url": "https://beericohen.github.io/"
-}
-</script>
-<style>
-  body{font-family:system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px;text-align:center}
-  a.btn{display:inline-block;margin-top:16px;padding:12px 24px;background:#111;color:#fff;border-radius:8px;text-decoration:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Price &amp; Real Price – Israeli Market Calculators</title>
+  <meta name="description" content="Auto Price – free Israeli used-car price calculator that runs entirely in your browser.">
+  <link rel="canonical" href="https://beericohen.github.io/">
+  <link rel="icon" type="image/png" sizes="192x192" href="Auto-Price/assets/images/icon.png">
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Auto Price",
+    "alternateName": ["Auto-Price", "Real Price"],
+    "url": "https://beericohen.github.io/"
+  }
+  </script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'blob': 'blob 10s infinite alternate',
+            'border-spin': 'borderSpin 4s linear infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(25px, -30px) scale(1.08)' },
+              '100%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle animations and animated gradient borders */
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes rotateBorder {
+      to {
+        --angle: 360deg;
+      }
+    }
+
+    .portal-card {
+      position: relative;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dark .portal-card {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    /* Outer subtle border + animated gradient glow on hover */
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.35), rgba(148, 163, 184, 0.08));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .dark .portal-card::before {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+    }
+
+    /* Animated conic gradient border overlay */
+    .portal-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      padding: 2px;
+      background: conic-gradient(from var(--angle), transparent 20%, var(--glow-color, #3b82f6) 50%, transparent 80%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      animation: rotateBorder 3.5s linear infinite;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .portal-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-auto {
+      --glow-color: #38bdf8;
+    }
+
+    .card-auto:hover {
+      box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.22);
+    }
+
+    .card-real {
+      --glow-color: #34d399;
+    }
+
+    .card-real:hover {
+      box-shadow: 0 20px 40px -15px rgba(52, 211, 153, 0.22);
+    }
+
+    /* Subtle grid pattern background */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+
+    .dark .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Staggered animation delays */
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+  </style>
 </head>
-<body>
-<h1>Auto Price</h1>
-<p>Estimate a used car's market value in Israel, entirely in your browser.</p>
-<a class="btn" href="/Auto-Price/">Open the calculator →</a>
-<h1>Real Price</h1>
-<p>Estimate a real esatate market value in Israel, entirely in your browser.</p>
-<a class="btn" href="/Real-Price/">Open the calculator →</a>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 bg-grid-pattern antialiased selection:bg-sky-500/30 transition-colors duration-300 flex flex-col justify-between overflow-x-hidden relative">
+
+  <!-- Ambient Background Glow Blobs -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-32 left-1/4 w-96 h-96 bg-sky-400/20 dark:bg-sky-500/15 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/2 right-1/4 w-96 h-96 bg-emerald-400/20 dark:bg-emerald-500/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
+  </div>
+
+  <!-- Top Navigation / Theme Toggle -->
+  <header class="w-full max-w-5xl mx-auto px-6 pt-6 flex items-center justify-between opacity-0 animate-fade-up">
+    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 backdrop-blur-md shadow-sm">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+      </span>
+      <span class="text-xs font-medium tracking-wide text-slate-600 dark:text-slate-300">Client-Side Valuation Suite</span>
+    </div>
+
+    <button id="themeToggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm active:scale-95">
+      <!-- Sun Icon (shown in dark mode) -->
+      <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+      </svg>
+      <!-- Moon Icon (shown in light mode) -->
+      <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Portal Content -->
+  <main class="w-full max-w-5xl mx-auto px-6 py-12 md:py-16 flex-1 flex flex-col justify-center">
+    
+    <!-- Hero Header -->
+    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-14 opacity-0 animate-fade-up delay-100">
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+        Israeli Market <span class="bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-500 bg-clip-text text-transparent">Price Calculators</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        Instant, private market valuations powered directly in your browser. Choose a calculator below to get started.
+      </p>
+    </div>
+
+    <!-- Two Portal Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      
+      <!-- Card 1: Auto Price -->
+      <article class="portal-card card-auto group p-7 sm:p-9 flex flex-col justify-between shadow-xl shadow-slate-200/50 dark:shadow-none opacity-0 animate-fade-up delay-200">
+        <div>
+          <!-- Card Header: Icon + Badge -->
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-sky-500/10 dark:bg-sky-400/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400 group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all duration-300">
+              <!-- Car SVG Icon -->
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11m-18 0h18m-18 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-6" />
+              </svg>
+            </div>
+            <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+              Vehicles
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+            Auto Price
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
+            Estimate a used car's market value in Israel, entirely in your browser.
+          </p>
+        </div>
+
+        <!-- Action Button -->
+        <div>
+          <a href="/Auto-Price/" class="btn inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-slate-900 dark:bg-sky-500 hover:bg-sky-600 dark:hover:bg-sky-400 shadow-md hover:shadow-lg hover:shadow-sky-500/25 transition-all duration-300 active:scale-[0.98] group/btn">
+            <span>Open the calculator</span>
+            <span class="ml-2 inline-block transition-transform duration-300 group-hover/btn:translate-x-1.5" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2: Real Price -->
+      <article class="portal-card card-real group p-7 sm:p-9 flex flex-col justify-between shadow-xl shadow-slate-200/50 dark:shadow-none opacity-0 animate-fade-up delay-300">
+        <div>
+          <!-- Card Header: Icon + Badge -->
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+              <!-- Building / Real Estate SVG Icon -->
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+              </svg>
+            </div>
+            <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+              Property
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            Real Price
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
+            Estimate a real estate market value in Israel, entirely in your browser.
+          </p>
+        </div>
+
+        <!-- Action Button -->
+        <div>
+          <a href="/Real-Price/" class="btn inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-slate-900 dark:bg-emerald-500 hover:bg-emerald-600 dark:hover:bg-emerald-400 shadow-md hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 active:scale-[0.98] group/btn">
+            <span>Open the calculator</span>
+            <span class="ml-2 inline-block transition-transform duration-300 group-hover/btn:translate-x-1.5" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="w-full max-w-5xl mx-auto px-6 py-6 text-center text-xs text-slate-500 dark:text-slate-400 opacity-0 animate-fade-up delay-300">
+    <p>100% browser-based calculations • No data leaves your device</p>
+  </footer>
+
+  <!-- Interactive Theme & Subtle Mouse Spotlight Script -->
+  <script>
+    (function () {
+      try {
+        const htmlEl = document.documentElement;
+        const toggleBtn = document.getElementById('themeToggle');
+
+        // Initialize theme from localStorage or system preference
+        const savedTheme = localStorage.getItem('portal-theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else if (savedTheme === 'dark') {
+          htmlEl.classList.add('dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          htmlEl.classList.remove('dark');
+        }
+
+        // Toggle dark/light mode
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('portal-theme', isDark ? 'dark' : 'light');
+          });
+        }
+      } catch (err) {
+        console.error('Theme initialization error:', err);
+      }
+    })();
+  </script>
 </body>
 </html>
